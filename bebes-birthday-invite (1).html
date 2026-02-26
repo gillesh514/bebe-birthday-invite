@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bebe's 30th Birthday</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #d4a93e;
+    --gold-light: #f0d88a;
+    --gold-dim: rgba(212,169,62,0.15);
+    --black: #0a0a0a;
+    --off-black: #111;
+    --white: #faf7f0;
+    --mid: rgba(250,247,240,0.82);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--black);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── GRAIN OVERLAY ─────────────────────────────────── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: .4;
+  }
+
+  /* ── HERO ───────────────────────────────────────────── */
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 60%, rgba(201,168,76,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 50% 100%, rgba(201,168,76,0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.2s ease forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.8rem, 11vw, 9rem);
+    font-weight: 300;
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    margin-bottom: 0.15em;
+    opacity: 0;
+    animation: fadeUp 1s 0.4s ease forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-age {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--mid);
+    letter-spacing: 0.06em;
+    margin-top: 1rem;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.6s ease forwards;
+  }
+
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 3rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.7s ease forwards;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeUp 1s 0.85s ease forwards;
+  }
+
+  .meta-item {
+    text-align: center;
+  }
+
+  .meta-label {
+    font-size: 0.68rem;
+  }
+
+  .meta-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 1.4s ease forwards;
+  }
+
+  .scroll-hint span {
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.5);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s 2s infinite;
+  }
+
+  /* ── SECTIONS ───────────────────────────────────────── */
+  section {
+    padding: 6rem 2rem;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.68rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1.8rem;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .body-text {
+    font-size: 0.95rem;
+    max-width: 560px;
+  }
+
+  /* ── VENUE BLOCK ────────────────────────────────────── */
+  .venue-address {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 1.2rem 1.8rem;
+    border: 1px solid rgba(201,168,76,0.2);
+    background: var(--gold-dim);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--white);
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .venue-address:hover {
+    border-color: rgba(201,168,76,0.5);
+    background: rgba(201,168,76,0.2);
+  }
+
+  .venue-line {
+    display: block;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: rgba(250,247,240,0.45);
+  }
+
+  .venue-name {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  /* ── FEATURES GRID ──────────────────────────────────── */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0;
+    margin-top: 3.5rem;
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .feature {
+    padding: 2rem 1.8rem;
+    border-right: 1px solid rgba(201,168,76,0.15);
+    transition: background 0.3s;
+  }
+
+  .feature:last-child { border-right: none; }
+
+  .feature:hover { background: var(--gold-dim); }
+
+  .feature-icon {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    display: block;
+    opacity: 0.7;
+  }
+
+  .feature-title {
+    font-size: 0.68rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 0.55rem;
+  }
+
+  .feature-desc {
+    font-size: 0.85rem;
+    line-height: 1.75;
+    color: var(--mid);
+  }
+
+  /* ── PARKING ────────────────────────────────────────── */
+  .parking-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    margin-top: 2.5rem;
+    background: rgba(201,168,76,0.15);
+  }
+
+  .parking-item {
+    background: var(--off-black);
+    padding: 1.8rem;
+    transition: background 0.3s;
+  }
+
+  .parking-item:hover { background: rgba(201,168,76,0.06); }
+
+  .parking-type {
+    font-size: 0.68rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+  }
+
+  .parking-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--mid);
+  }
+
+  /* ── DRESS CODE ─────────────────────────────────────── */
+  .dress-block {
+    margin-top: 3.5rem;
+    padding: 2.5rem;
+    border-left: 2px solid var(--gold);
+    background: linear-gradient(135deg, rgba(201,168,76,0.05), transparent);
+  }
+
+  .dress-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--gold-light);
+    margin-bottom: 0.8rem;
+  }
+
+  .dress-note {
+    font-size: 0.9rem;
+  }
+
+  /* ── FOOTER ─────────────────────────────────────────── */
+  footer {
+    text-align: center;
+    padding: 5rem 2rem 4rem;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .footer-script {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--gold-light);
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-note {
+    font-size: 0.8rem;
+  }
+
+  /* ── ANIMATIONS ─────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; }
+    50%       { opacity: 1; }
+  }
+
+  /* ── SCROLL REVEAL ──────────────────────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── HORIZONTAL RULE ─────────────────────────────────── */
+  .gold-rule {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+    margin: 0;
+  }
+
+  @media (max-width: 560px) {
+    .parking-grid { grid-template-columns: 1fr; }
+    .features { grid-template-columns: 1fr; }
+    .feature { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.15); }
+    .feature:last-child { border-bottom: none; }
+    .hero-meta { gap: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="eyebrow">You're Invited</p>
+  <h1 class="hero-title"><em>Bebe's</em><br>30th</h1>
+  <p class="hero-age">Thirty years of magic — come celebrate</p>
+  <div class="divider"></div>
+  <div class="hero-meta">
+    <div class="meta-item">
+      <div class="meta-label">Date</div>
+      <div class="meta-value">Saturday, March 7</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Time</div>
+      <div class="meta-value">9:00 PM – 1:00 AM</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Dress Code</div>
+      <div class="meta-value">All Black</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<hr class="gold-rule">
+
+<!-- THE VENUE -->
+<section>
+  <p class="section-label reveal">The Venue</p>
+  <h2 class="section-title reveal">The <em>Carmelo Room</em></h2>
+<a class="venue-address reveal" href="https://maps.google.com/?q=6939+Bd+Décarie,+Montréal,+QC+H3W+3E4" target="_blank" rel="noopener">
+    <span class="venue-name">Address</span>
+    <span class="venue-line">6939 Bd Décarie<br>Montréal, QC H3W 3E4</span>
+  </a>
+</section>
+
+<hr class="gold-rule">
+
+<!-- THE EVENING -->
+<section>
+  <p class="section-label reveal">The Evening</p>
+  <h2 class="section-title reveal">What to <em>Expect</em></h2>
+  <p class="body-text reveal">This is a cocktail-style evening, not a sit-down dinner. Expect great music, good conversation, passed hors d'oeuvres, and a dancefloor at the center of it all. We'll also take a moment to cut the cake and toast to 30.</p>
+
+  <div class="features reveal">
+    <div class="feature">
+      <span class="feature-icon">🥂</span>
+      <div class="feature-title">Cocktails & Hors d'oeuvres</div>
+      <p class="feature-desc">Passed hors d'oeuvres at the start of the evening. Full bar open for drink purchases throughout the night.</p>
+    </div>
+    <div class="feature">
+      <span class="feature-icon">♫</span>
+      <div class="feature-title">Music & Dancing</div>
+      <p class="feature-desc">A central dancefloor to keep the night moving.</p>
+    </div>
+    <div class="feature">
+      <span class="feature-icon">🎂</span>
+      <div class="feature-title">Cake Cutting</div>
+      <p class="feature-desc">A special moment to toast the guest of honor and her 30 incredible years.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="gold-rule">
+
+<!-- DRESS CODE -->
+<section>
+  <p class="section-label reveal">Dress Code</p>
+  <h2 class="section-title reveal">All <em>Black</em></h2>
+  <p class="body-text reveal">Everyone will be dressed in black to keep the atmosphere clean, elegant, and cohesive. Bebe will be wearing a black dress for the night.</p>
+  <div class="dress-block reveal">
+    <div class="dress-headline">Elegant. Simple. All black.</div>
+    <p class="dress-note">Cocktail attire encouraged. Keep it polished and effortless.</p>
+  </div>
+</section>
+
+<hr class="gold-rule">
+
+<!-- PARKING -->
+<section>
+  <p class="section-label reveal">Getting Here</p>
+  <h2 class="section-title reveal"><em>Parking</em></h2>
+  <div class="parking-grid reveal">
+    <div class="parking-item">
+      <div class="parking-type">Street Parking</div>
+      <p class="parking-desc">Typically available alongside the bridge nearby, though spots can be limited.</p>
+    </div>
+    <div class="parking-item">
+      <div class="parking-type">Hotel Garage</div>
+      <p class="parking-desc">Interior hotel parking for $21 with direct lobby access. The most convenient option.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="gold-rule">
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-script">We can't wait to celebrate with you.</p>
+  <p class="footer-note">Saturday · March 7, 2026 · Montréal</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        // Stagger siblings
+        const siblings = Array.from(entry.target.parentElement.querySelectorAll('.reveal'));
+        const idx = siblings.indexOf(entry.target);
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, idx * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
